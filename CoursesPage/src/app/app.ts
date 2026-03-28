@@ -4,10 +4,10 @@ import { CoursesComponent } from './courses/courses';
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CoursesComponent], // Прибрали RouterOutlet звідси
+  imports: [CoursesComponent], 
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
-export class App { // <--- Замінили AppComponent на App
+export class App { 
   title = 'CoursesPage';
 }

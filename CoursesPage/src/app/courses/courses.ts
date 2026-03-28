@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormControl } from '@angular/forms';
 import { Observable } from 'rxjs';
 import { debounceTime, distinctUntilChanged, switchMap, startWith } from 'rxjs/operators';
-import { CourseService } from './course'; // Імпортуємо з сусіднього файлу course.ts
+import { CourseService } from './course'; 
 import { Course } from './course.model';
 
 @Component({
@@ -11,7 +11,7 @@ import { Course } from './course.model';
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './courses.html',
-  styleUrl: './courses.css' // Або styleUrls: ['./courses.css'], якщо styleUrl підкреслює червоним
+  styleUrl: './courses.css' 
 })
 export class CoursesComponent implements OnInit {
   searchControl = new FormControl('');
