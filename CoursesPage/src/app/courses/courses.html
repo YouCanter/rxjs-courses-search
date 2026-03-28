@@ -1,0 +1,33 @@
+<div class="courses-container">
+  <div class="header">
+    <h2>Пошук курсів</h2>
+    <p>Знайдіть ідеальний напрямок для розвитку</p>
+  </div>
+
+  <div class="search-box">
+    <input 
+      type="text" 
+      [formControl]="searchControl" 
+      placeholder="Введіть назву курсу (наприклад, Angular)..." 
+      class="search-input"
+    />
+  </div>
+
+  <div class="courses-grid" *ngIf="(courses$ | async) as courses">
+    
+    <div class="course-card" *ngFor="let course of courses">
+      <div class="card-category">{{ course.category }}</div>
+      <h3 class="card-title">{{ course.title }}</h3>
+      <div class="card-footer">
+        <span class="duration">Тривалість: {{ course.duration }}</span>
+      </div>
+    </div>
+    
+    <div class="empty-state" *ngIf="courses.length === 0">
+      <span class="emoji">🔍</span>
+      <p>За вашим запитом курсів не знайдено.</p>
+      <small>Спробуйте змінити ключові слова.</small>
+    </div>
+
+  </div>
+</div>
