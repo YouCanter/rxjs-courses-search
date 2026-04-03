@@ -1,33 +1,77 @@
 <div class="courses-container">
   <div class="header">
-    <h2>Пошук курсів</h2>
-    <p>Знайдіть ідеальний напрямок для розвитку</p>
+    <div class="header-content">
+      <div>
+        <h2>Менеджер курсів</h2>
+        <p>Вибери того, ким хочеш стати прямо зараз!</p>
+      </div>
+      <button class="btn-open-modal" (click)="openModal()">+ Додати курс</button>
+    </div>
   </div>
 
   <div class="search-box">
     <input 
       type="text" 
       [formControl]="searchControl" 
-      placeholder="Введіть назву курсу (наприклад, Angular)..." 
+      placeholder="Пошук курсів за назвою..." 
       class="search-input"
     />
   </div>
 
   <div class="courses-grid" *ngIf="(courses$ | async) as courses">
-    
     <div class="course-card" *ngFor="let course of courses">
-      <div class="card-category">{{ course.category }}</div>
+      <div class="card-header">
+        <span class="card-category">{{ course.category }}</span>
+        <button class="btn-delete" (click)="onDelete(course.id)" title="Видалити">✖</button>
+      </div>
       <h3 class="card-title">{{ course.title }}</h3>
       <div class="card-footer">
-        <span class="duration">Тривалість: {{ course.duration }}</span>
+        <span class="duration">{{ course.duration }}</span>
       </div>
     </div>
     
     <div class="empty-state" *ngIf="courses.length === 0">
-      <span class="emoji">🔍</span>
-      <p>За вашим запитом курсів не знайдено.</p>
-      <small>Спробуйте змінити ключові слова.</small>
+      <span class="emoji">📭</span>
+      <p>Курсів не знайдено.</p>
     </div>
-
   </div>
+
+  <div class="modal-overlay" *ngIf="isModalOpen" (click)="closeModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <button class="close-modal-btn" (click)="closeModal()">✖</button>
+      
+      <h3>Додати новий курс</h3>
+      <form [formGroup]="courseForm" (ngSubmit)="onSubmit()" class="add-course-form">
+        <div class="form-group">
+          <label>Назва курсу</label>
+          <input type="text" formControlName="title" placeholder="Наприклад: Angular Advanced" />
+        </div>
+        <div class="form-group">
+          <label>Категорія</label>
+          <input type="text" formControlName="category" placeholder="Наприклад: Frontend" />
+        </div>
+        <div class="form-group">
+          <label>Тривалість</label>
+          <div class="duration-inputs">
+            
+            <div class="time-input">
+              <input type="number" formControlName="hours" placeholder="0" min="0" />
+              <span>год</span>
+            </div>
+            
+            <div class="time-input">
+              <input type="number" formControlName="minutes" placeholder="0" min="0" />
+              <span>хв</span>
+            </div>
+
+          </div>
+        </div>
+
+        <button type="submit" [disabled]="!isFormValid()" class="btn-submit">
+          Додати курс
+        </button>
+      </form>
+    </div>
+  </div>
+
 </div>
