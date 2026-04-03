@@ -3,19 +3,30 @@
     <div class="header-content">
       <div>
         <h2>Менеджер курсів</h2>
-        <p>Вибери того, ким хочеш стати прямо зараз!</p>
+        <p>Виберо того, ким хочеш стати!</p>
       </div>
       <button class="btn-open-modal" (click)="openModal()">+ Додати курс</button>
     </div>
   </div>
 
-  <div class="search-box">
-    <input 
-      type="text" 
-      [formControl]="searchControl" 
-      placeholder="Пошук курсів за назвою..." 
-      class="search-input"
-    />
+  <div class="filters-container">
+    <div class="search-box">
+      <input 
+        type="text" 
+        [formControl]="searchControl" 
+        placeholder="Пошук за назвою..." 
+        class="search-input"
+      />
+    </div>
+
+    <div class="category-box">
+      <select [formControl]="categoryControl" class="category-select">
+        <option value="All">Усі категорії</option>
+        <option *ngFor="let cat of uniqueCategories$ | async" [value]="cat">
+          {{ cat }}
+        </option>
+      </select>
+    </div>
   </div>
 
   <div class="courses-grid" *ngIf="(courses$ | async) as courses">
@@ -32,14 +43,13 @@
     
     <div class="empty-state" *ngIf="courses.length === 0">
       <span class="emoji">📭</span>
-      <p>Курсів не знайдено.</p>
+      <p>За вашими фільтрами курсів не знайдено.</p>
     </div>
   </div>
 
   <div class="modal-overlay" *ngIf="isModalOpen" (click)="closeModal()">
     <div class="modal-content" (click)="$event.stopPropagation()">
       <button class="close-modal-btn" (click)="closeModal()">✖</button>
-      
       <h3>Додати новий курс</h3>
       <form [formGroup]="courseForm" (ngSubmit)="onSubmit()" class="add-course-form">
         <div class="form-group">
@@ -53,25 +63,18 @@
         <div class="form-group">
           <label>Тривалість</label>
           <div class="duration-inputs">
-            
             <div class="time-input">
               <input type="number" formControlName="hours" placeholder="0" min="0" />
               <span>год</span>
             </div>
-            
             <div class="time-input">
               <input type="number" formControlName="minutes" placeholder="0" min="0" />
               <span>хв</span>
             </div>
-
           </div>
         </div>
-
-        <button type="submit" [disabled]="!isFormValid()" class="btn-submit">
-          Додати курс
-        </button>
+        <button type="submit" [disabled]="!isFormValid()" class="btn-submit">Додати курс</button>
       </form>
     </div>
   </div>
-
 </div>

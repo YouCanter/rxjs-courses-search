@@ -7,12 +7,16 @@ import { Course } from './course.model';
 })
 export class CourseService {
   private initialCourses: Course[] = [
-    { id: 1, title: 'Angular Basics', category: 'Web Development', duration: '5 годин' },
-    { id: 2, title: 'RxJS in Depth', category: 'Web Development', duration: '4 години' },
-    { id: 3, title: 'Advanced TypeScript', category: 'Programming', duration: '6 годин' }
+    { id: 1, title: 'Angular Basics', category: 'Frontend', duration: '5 год' },
+    { id: 2, title: 'RxJS in Depth', category: 'Frontend', duration: '4 год' },
+    { id: 3, title: 'Advanced TypeScript', category: 'Frontend', duration: '6 год' },
+    { id: 4, title: 'Node.js Essentials', category: 'Backend', duration: '8 год' },
+    { id: 5, title: 'NestJS Masterclass', category: 'Backend', duration: '10 год' },
+    { id: 6, title: 'Figma for Developers', category: 'Design', duration: '3 год' }
   ];
 
   private coursesSubject = new BehaviorSubject<Course[]>(this.initialCourses);
+
   getCourses(): Observable<Course[]> {
     return this.coursesSubject.asObservable();
   }
